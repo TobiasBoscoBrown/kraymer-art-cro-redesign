@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink text-white font-sans antialiased;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[11px] uppercase tracking-[0.22em] text-gold/90 font-medium;
+  }
+  .hair {
+    border-color: rgba(199, 162, 74, 0.35);
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center bg-gold text-ink font-semibold tracking-wide
+      rounded-md transition-all duration-200 hover:bg-goldlite active:scale-[.99]
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-goldlite/70;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center border border-hair text-white font-medium
+      rounded-md transition-all duration-200 hover:border-gold hover:text-goldlite
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-goldlite/40;
+  }
+  .pill {
+    @apply px-4 py-2 rounded-full text-sm border border-hair text-muted transition-all duration-200
+      hover:border-gold hover:text-white cursor-pointer select-none;
+  }
+  .pill-active {
+    @apply border-gold text-ink bg-gold hover:bg-goldlite hover:text-ink;
+  }
+  .card-surface {
+    @apply bg-panel border border-hair rounded-xl;
+  }
+}
+
+/* Hide scrollbar for horizontal thumb strips while keeping scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
